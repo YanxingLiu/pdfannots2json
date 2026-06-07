@@ -321,6 +321,10 @@ func (p *PdfPage) SetAnnotations(annotations []*PdfAnnotation) {
 
 // loadAnnotations loads and returns the PDF annotations from the input annotations object (array).
 func (r *PdfReader) loadAnnotations(annotsObj core.PdfObject) ([]*PdfAnnotation, error) {
+	if core.IsNullObject(annotsObj) {
+		return []*PdfAnnotation{}, nil
+	}
+
 	annotsArr, ok := core.GetArray(annotsObj)
 	if !ok {
 		return nil, fmt.Errorf("Annots not an array")
